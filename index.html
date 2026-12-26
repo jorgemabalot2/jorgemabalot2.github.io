@@ -143,6 +143,10 @@ section:nth-of-type(2n)::before{animation-duration:13s;animation-delay:-5s}
 .fail p{margin:0;color:var(--muted);font-size:15px}
 .fix{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:14.5px}
 .fix b{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:2px;font-weight:500}
+.seen{font-size:14.5px}
+.seen b{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--bad);display:block;margin-bottom:2px;font-weight:500}
+.diy-cta{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.diy-cta p{margin:0;font-size:17px;font-weight:500;max-width:34em}
 
 /* case studies */
 .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
@@ -332,10 +336,10 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
 <section id="failure" aria-labelledby="failure-h">
   <div class="wrap">
     <div class="sec-head">
-      <div class="label">The problem</div>
+      <div class="label">The DIY question</div>
       <div>
-        <h2 id="failure-h">Where unmonitored AI breaks</h2>
-        <p>Most founders don't have an AI problem. They have an architecture problem. Automations and AI agents fail at the same three points, and each one has an operational fix.</p>
+        <h2 id="failure-h">Yes, you can build it with ChatGPT. Here's what breaks next.</h2>
+        <p>Building an automation is the easy part now. You can get a bot or a Zap running in an afternoon. The hard part starts after launch: the record that doesn't fit, the handoff between two tools, the flow nobody is watching, and the team member who doesn't know why an alert fired. Here are the three places I see automations break, each with a real example from systems I've worked on.</p>
       </div>
     </div>
     <div class="fails">
@@ -343,20 +347,27 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
         <span class="num">Failure 01</span>
         <h3>No guard step</h3>
         <p>The automation acts on whatever data arrives. Missing fields, duplicate contacts and wrong tags go out to customers at scale.</p>
+        <div class="seen"><b>Seen in production</b>A cancellation filed under the wrong reason kept win-back offers going to a client who had left unhappy. A review traced the cause, and fixes were approved so a complaint now gets a service follow-up instead of a sales offer.</div>
         <div class="fix"><b>The fix</b>If/Else validation before every send, tag or move, with a hold-and-alert path for bad data.</div>
       </article>
       <article class="fail">
         <span class="num">Failure 02</span>
         <h3>No owner</h3>
         <p>The tool gets connected once and never revisited. A platform update or a changed setting stops the workflow, and nobody notices for weeks.</p>
+        <div class="seen"><b>Seen in production</b>About 140 applicants on an old interview setup never received a reminder before the flow was rebuilt.</div>
         <div class="fix"><b>The fix</b>Named ownership, internal alerts that say why they fired, and scheduled audits of every live workflow.</div>
       </article>
       <article class="fail">
         <span class="num">Failure 03</span>
         <h3>No audit trail</h3>
         <p>Nobody can explain why a contact got a message or why a report changed. Trust in the data drops, and the team goes back to manual work.</p>
+        <div class="seen"><b>Seen in production</b>Lead counts included visits to the quote page, so lead numbers read higher than they really were until an audit caught it. Separately, 50 job applicants from ads were recorded as referrals, which set off false alerts.</div>
         <div class="fix"><b>The fix</b>Logged outcomes in the system the team already works in, source-value reporting, and a playbook for every build.</div>
       </article>
+    </div>
+    <div class="diy-cta">
+      <p>Keep building. Bring me in to find what will break before your customers do.</p>
+      <a class="btn primary" href="#audit">Book a 15-Minute Workflow &amp; AI Bottleneck Audit</a>
     </div>
   </div>
 </section>
