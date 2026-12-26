@@ -148,6 +148,10 @@ section:nth-of-type(2n)::before{animation-duration:13s;animation-delay:-5s}
 .case{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:16px;transition:border-color .3s}
 .case:hover{border-color:var(--accent)}
 .case-top{display:flex;flex-direction:column;gap:6px}
+.case-top .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.status{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.status.live{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.status.part{border-color:var(--sun);color:var(--ink);background:var(--sun-soft)}
 .case h3{font-size:23px;letter-spacing:-.01em}
 .stage{display:grid;grid-template-columns:28px 1fr;gap:12px}
 .stage .ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:500}
@@ -171,7 +175,7 @@ details.arch[open] summary::after{content:"−"}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .tag{font-family:var(--mono);font-size:11.5px;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--ink)}
 
-.more{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.more{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .mini{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:18px;display:flex;flex-direction:column;gap:8px}
 .mini h3{font-family:var(--body);font-size:16px;font-weight:600}
 .mini p{margin:0;font-size:14px;color:var(--muted)}
@@ -373,7 +377,7 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
           <li>A 180-day branch for sign-ups who never started, with sales alerts at day 30 and day 75</li>
           <li>Guard workflow holds any contact with no reason code and alerts the office</li>
         </ul></div></div>
-        <div class="stage i"><span class="ico">03</span><div><h4>Operational impact</h4><p>Every cancellation now has a reason, an owner and a follow-up path. Untagged contacts stop safely instead of receiving the wrong message. Deployed with a 15-page playbook approved by the CEO.</p></div></div>
+        <div class="stage i"><span class="ico">03</span><div><h4>Operational impact</h4><p>Every cancellation now has a reason, an owner and a follow-up path. Untagged contacts stop safely instead of receiving the wrong message: the guard has already caught a mis-tagged contact before any message went out. Returning clients fire a win-back success alert and leave all outreach on their own. Deployed with a 15-page playbook approved by the CEO.</p></div></div>
         <details class="arch"><summary>View the architecture</summary>
           <div class="chain"><span>Cancellation email</span><i>→</i><span>Email Parser</span><i>→</i><span>Reason tag</span><i>→</i><span class="g">Guard: reason present?</span><i>→</i><span>Matched drip (1 of 9)</span><i>→</i><span>Sales alert + outcome logged</span></div>
         </details>
@@ -397,15 +401,17 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
       </article>
 
       <article class="case">
-        <div class="case-top"><span class="label">Multi-Location Residential Service Brand</span><h3>Remote hiring pipeline</h3></div>
-        <div class="stage b"><span class="ico">01</span><div><h4>Bottleneck</h4><p>Hiring for remote sales roles had no repeatable intake, no consistent screening standard, and no record that would survive a CRM failure.</p></div></div>
+        <div class="case-top"><span class="label">Multi-Location Residential Service Brand</span><h3>Hiring pipelines that screen and schedule themselves</h3></div>
+        <div class="stage b"><span class="ico">01</span><div><h4>Bottleneck</h4><p>Hiring for remote sales roles had no repeatable intake, no consistent screening standard, and no record that would survive a CRM failure. Field-role applicants were sent to a permanent public booking page, so anyone could book, rebook or share an interview slot with no screening.</p></div></div>
         <div class="stage s"><span class="ico">02</span><div><h4>System engineered</h4><ul>
           <li>Custom application page posting to a GoHighLevel inbound webhook, with contacts sourced and tagged on arrival</li>
           <li>Hiring pipeline where moving a card to "Not a fit" fires the decline sequence</li>
           <li>Apps Script backup that writes every application to a Google Sheet and a PDF archive</li>
           <li>Required voice-sample screen that disqualifies non-submitters, plus a referral link for declined applicants</li>
+          <li>Field roles: only applicants who pass screening get a one-time interview link in their language, valid for one booking and 30 days</li>
+          <li>A 30-day rule that cancels a second booking in about 2 minutes, plus a bilingual confirmation and reminders 1 day and 4 hours out</li>
         </ul></div></div>
-        <div class="stage i"><span class="ico">03</span><div><h4>Operational impact</h4><p>Decision-makers work from one pipeline view, declines send themselves, and every application has an off-platform backup. Deployed with a hiring playbook.</p></div></div>
+        <div class="stage i"><span class="ico">03</span><div><h4>Operational impact</h4><p>About 140 applicants on the old interview setup never received a reminder. Every booking now gets a confirmation and two reminders, and ten test scenarios passed before go-live. Decision-makers work from one pipeline view, declines send themselves, and every application has an off-platform backup. Deployed with a playbook for each pipeline.</p></div></div>
         <details class="arch"><summary>View the architecture</summary>
           <div class="chain"><span>Application page</span><i>→</i><span>Webhook</span><i>→</i><span>CRM contact + tag</span><i>→</i><span class="g">Screen: voice sample?</span><i>→</i><span>Pipeline stage</span><i>→</i><span>Sheet + PDF backup</span></div>
         </details>
@@ -427,13 +433,78 @@ footer{padding-block:28px;border-top:1px solid var(--line);color:var(--muted);fo
         </details>
         <div class="tags"><span class="tag">Hostaway</span><span class="tag">Airbnb</span><span class="tag">Booking.com</span><span class="tag">GHL Sites</span></div>
       </article>
+
+      <article class="case">
+        <div class="case-top"><div class="row"><span class="label">Multi-Location Residential Service Brand</span><span class="status live">Live</span></div><h3>Quote reactivation on the inquiry anniversary</h3></div>
+        <div class="stage b"><span class="ico">01</span><div><h4>Bottleneck</h4><p>Most quote requests never booked, and once a lead went quiet nobody reached out again. Re-contacting old leads meant a monthly manual routine: run a report, build a CSV, upload it to a voicemail service and schedule two campaigns by hand.</p></div></div>
+        <div class="stage s"><span class="ico">02</span><div><h4>System engineered</h4><ul>
+          <li>Each lead enrolls on the one-year anniversary of their own first inquiry, not in a batch blast</li>
+          <li>A credit offer by ringless voicemail and email, on the first and last Tuesday after the anniversary</li>
+          <li>Status checks on entry and before each call drop anyone who became a client, was lost or is no longer a lead</li>
+          <li>A reply sends Sales a same-day action alert and cancels the second call, and a QR version of the offer runs its own form and nurture drip</li>
+        </ul></div></div>
+        <div class="stage i"><span class="ico">03</span><div><h4>Operational impact</h4><p>The monthly report, CSV and upload routine is gone, and every past-year lead now has a follow-up date set by its own inquiry anniversary. Deployed with a team playbook and a tag cheat sheet.</p></div></div>
+        <details class="arch"><summary>View the architecture</summary>
+          <div class="chain"><span>Lead turns one year old</span><i>→</i><span class="g">Guard: still a lead?</span><i>→</i><span>Call 1: voicemail + email</span><i>→</i><span class="g">Guard: replied?</span><i>→</i><span>Sales alert, call 2 cancelled</span></div>
+        </details>
+        <div class="tags"><span class="tag">GoHighLevel</span><span class="tag">Ringless voicemail</span><span class="tag">QR forms</span><span class="tag">Zapier</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-top"><div class="row"><span class="label">Multi-Location Residential Service Brand</span><span class="status part">Fixes approved</span></div><h3>Complaint root-cause and policy-safe reviews</h3></div>
+        <div class="stage b"><span class="ico">01</span><div><h4>Bottleneck</h4><p>Screening clients before asking for a Google review was on the table, which breaks Google's policy and puts the business profile at risk. Separately, a client who left over a complaint kept receiving marketing messages and later posted a one-star review.</p></div></div>
+        <div class="stage s"><span class="ico">02</span><div><h4>System engineered</h4><ul>
+          <li>Policy research with Google's rules cited, and a recommended flow that sends the review link to every client and alerts the office at 3 stars or lower</li>
+          <li>A root-cause review built from booking notes, the CRM record and the shared inbox: 4 months from first complaint to public review, and 6 marketing touches after the client cancelled</li>
+          <li>Five root causes and a numbered fix list, with the client removed from every marketing workflow the same day</li>
+        </ul></div></div>
+        <div class="stage i"><span class="ico">03</span><div><h4>Operational impact</h4><p>The review program stays inside Google's policy. The owner approved three fixes: a separate complaint cancellation reason, a single suppression tag that keeps unhappy clients out of marketing, and a one-time sweep for other affected clients.</p></div></div>
+        <details class="arch"><summary>View the architecture</summary>
+          <div class="chain"><span>Visit completed</span><i>→</i><span>Review link to every client</span><i>→</i><span class="g">Guard: 3 stars or lower?</span><i>→</i><span>Office alert + recovery</span><i>→</i><span>Logged in booking system</span></div>
+        </details>
+        <div class="tags"><span class="tag">Root-cause analysis</span><span class="tag">Google Business Profile</span><span class="tag">GoHighLevel</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-top"><div class="row"><span class="label">Multi-Location Residential Service Brand</span><span class="status part">Partly live</span></div><h3>Referral engine with clear rules</h3></div>
+        <div class="stage b"><span class="ico">01</span><div><h4>Bottleneck</h4><p>Clients and staff rarely referred anyone, and when they did there was no reliable record of who referred whom. Callers asking for a discount got one instead of the referral offer.</p></div></div>
+        <div class="stage s"><span class="ico">02</span><div><h4>System engineered</h4><ul>
+          <li>Client referral rules for the team: a credit for both sides, codes never refused on the phone, and the offer as the answer to discount requests</li>
+          <li>A personal QR code for each team member, all on one form, so every lead traces to the person who referred it</li>
+          <li>A reward counts only after the new client's first clean is completed, and the owner approves every payout</li>
+          <li>An applicant referral link that carries the referrer's ID in its own tracked field</li>
+        </ul></div></div>
+        <div class="stage i"><span class="ico">03</span><div><h4>Operational impact</h4><p>An audit found 50 ad applicants recorded as referrals, which had triggered false alerts and paid steps. The cause was fixed and tested. Client referral rules and the applicant link are live, and team QR codes are built and tested for a first group of team leaders.</p></div></div>
+        <details class="arch"><summary>View the architecture</summary>
+          <div class="chain"><span>Team QR scanned</span><i>→</i><span>Lead tagged to team member</span><i>→</i><span class="g">Guard: first clean completed?</span><i>→</i><span class="g">Owner approves</span><i>→</i><span>Reward paid</span></div>
+        </details>
+        <div class="tags"><span class="tag">GoHighLevel forms</span><span class="tag">QR codes</span><span class="tag">UTM tracking</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-top"><div class="row"><span class="label">Multi-Location Residential Service Brand</span><span class="status live">Live</span></div><h3>Every system ships with a playbook</h3></div>
+        <div class="stage b"><span class="ico">01</span><div><h4>Bottleneck</h4><p>Processes lived in people's heads. New hires learned by asking whoever was around, automations had no explanation of why they fired, and any system could break the day its builder was unavailable.</p></div></div>
+        <div class="stage s"><span class="ico">02</span><div><h4>System engineered</h4><ul>
+          <li>An owner-approved playbook for every system before launch: win-back (15 pages), sales and field hiring, new-client onboarding, lead routing and the credit campaign</li>
+          <li>Flow diagrams, example scenarios, yes or no branching and a day-to-day guide for exceptions in each one</li>
+          <li>Every internal alert ends with a paragraph naming the trigger that sent it</li>
+          <li>Playbooks updated when the system changes, with test results recorded</li>
+        </ul></div></div>
+        <div class="stage i"><span class="ico">03</span><div><h4>Operational impact</h4><p>No playbook, no launch. Each system can run without its builder in the room, and staff know why every alert reached them.</p></div></div>
+        <details class="arch"><summary>View the architecture</summary>
+          <div class="chain"><span>Build</span><i>→</i><span>Test with a test contact</span><i>→</i><span class="g">Guard: playbook approved?</span><i>→</i><span>Team walk-through</span><i>→</i><span>Live</span></div>
+        </details>
+        <div class="tags"><span class="tag">SOP design</span><span class="tag">Google Docs</span><span class="tag">Flow diagrams</span></div>
+      </article>
     </div>
 
     <div class="more">
       <article class="mini"><span class="label">Partner referrals</span><h3>Vendor referral routing</h3><p>Referrals to 60+ partner vendors had no record. <b>Engineered</b> a live-call form that emails the vendor and logs every referral, with no per-vendor branching to maintain.</p></article>
       <article class="mini"><span class="label">Sales reporting</span><h3>Conversion tracker</h3><p>Reps couldn't see which clients converted. <b>Deployed</b> per-rep reports that label every client Converted, In Progress or Never Started on their own.</p></article>
-      <article class="mini"><span class="label">Lead intake</span><h3>Shared-inbox lead routing</h3><p>Ad-form leads sat unflagged in a shared inbox. <b>Automated</b> priority labeling and defined first-touch ownership for sales credit.</p></article>
+      <article class="mini"><span class="label">Lead intake</span><h3>Shared-inbox lead routing</h3><p>Ad-form leads sat unflagged in a shared inbox. <b>Automated</b> routing so each lead lands in seconds with a priority label and a confirmation email, and defined first-touch ownership for sales credit.</p></article>
       <article class="mini"><span class="label">Second client</span><h3>Zero-cost interview system</h3><p>No budget for interview software. <b>Engineered</b> a two-room Google Meet process with a facilitator run sheet on the existing Workspace plan.</p></article>
+      <article class="mini"><span class="label">Analytics</span><h3>Website conversion audit</h3><p>Lead counts looked healthier than they were. <b>Audited</b> the site's tracking and found the quote page had been counted as a lead for two years.</p></article>
+      <article class="mini"><span class="label">Weekly reporting</span><h3>Monday lead dashboard</h3><p>Lead numbers lived inside the booking software. <b>Built</b> a dashboard of leads created, quoted and booked that refreshes every Monday and leaves a blank when data is missing.</p></article>
     </div>
     <p class="also">Also built: GoHighLevel funnels and direct-booking sites, including an employee-benefit sign-up funnel and a vacation rental booking site. Walkthroughs available on request.</p>
   </div>
